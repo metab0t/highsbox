@@ -19,6 +19,7 @@ jobs:
     name: Build wheels on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: ubuntu-latest
@@ -27,9 +28,9 @@ jobs:
             arch: native
           - os: windows-latest
             arch: native
-          - os: macos-14-large
+          - os: macos-15-intel
             arch: native
-          - os: macos-14
+          - os: macos-15
             arch: native
 
     steps:
@@ -48,7 +49,7 @@ jobs:
             pip install patchelf
           CIBW_REPAIR_WHEEL_COMMAND_LINUX: ""
           CIBW_REPAIR_WHEEL_COMMAND_MACOS: ""
-          CIBW_TEST_COMMAND: "python -m highsbox --version"
+          CIBW_TEST_COMMAND: 'python "{project}/.github/test_wheel.py"'
         with:
           package-dir: .
           output-dir: wheelhouse
